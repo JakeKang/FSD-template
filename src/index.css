@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    'Apple Color Emoji', 'Segoe UI Emoji';
+  --color-bg: hsl(210 20% 98%);
+  --color-fg: hsl(222 47% 11%);
+  --color-muted: hsl(215 16% 47%);
+  --color-surface: #ffffff;
+  --radius-md: 0.5rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-[--color-bg] text-[--color-fg] font-sans antialiased;
+}
+
+/* Simple marquee for logos */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-container {
+  overflow: hidden;
+}
+.logos-marquee {
+  display: flex;
+  gap: 3rem;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
